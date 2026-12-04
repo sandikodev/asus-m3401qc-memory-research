@@ -1,23 +1,33 @@
 # ASUS Vivobook Pro 14 OLED (`M3401QC` / `M3500QA Rev 2.1`) — RAM & VRAM Upgrade Research
 
-Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard, analisis firmware BIOS (`M3401QC_303.BIN`), dan konfigurasi resistor strap `PCBID0–PCBID3` untuk **ASUS Vivobook Pro 14 OLED (`M3401QC`)**.
+<p align="center">
+  <img src="assets/images/m3401qc-laptop.png" alt="ASUS Vivobook Pro 14 OLED M3401QC" width="380" />
+</p>
+
+Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard, analisis firmware BIOS (`M3401QC_303.BIN`), konfigurasi resistor strap `PCBID0–PCBID3`, serta panduan *sourcing* IC & parameter *BGA rework* untuk **ASUS Vivobook Pro 14 OLED (`M3401QC`)**.
 
 > **Status Riset Saat Ini:**  
-> - **Fokus Aktif:** **System RAM (DDR4 Memory Down)** — selesai diaudit dari sistem langsung, dump BIOS resmi, dokumentasi servis, dan skematik referensi `M3400QA R2.0`.  
+> - **Fokus Aktif:** **System RAM (DDR4 Memory Down)** — selesai diaudit dari sistem langsung, dump BIOS resmi, dokumentasi servis, skematik referensi `M3400QA R2.0`, *sourcing* marketplace Indonesia, dan parameter rework BGA.  
 > - **Tahap Berikutnya:** **VRAM (GDDR6 RTX 3050)** — pemetaan awal posisi IC sudah selesai (`VRAM-1..4`); analisis mendalam VBIOS/strap VRAM menunggu pembukaan `.fz` BoardView.
 
 ---
 
-## Ringkasan Cepat
+## Spesifikasi Lengkap Unit Riset (`M3401QC`)
 
-| Komponen | Spesifikasi Terverifikasi (`M3401QC`) | Status Upgrade |
+| Komponen | Spesifikasi Terverifikasi | Catatan Upgrade / Ekspansi |
 | :--- | :--- | :--- |
-| **Mainboard** | `ASUSTeK COMPUTER INC. M3401QC` (PCB `M3500QA Rev 2.1` / `60NB0US0-MB1000`) | — |
-| **CPU / APU** | AMD Ryzen 5 5600H (Zen 3 Cezanne, Socket FP6, PCIe 3.0) | Soldered BGA |
-| **System RAM** | **8 GB DDR4-3200 Dual Channel** (`2× 4 GB` Micron `4ATF51264HZ-3G2J1`, 8× IC `MT40A512M16TB-062E:J` / `D9WWP`) | **Soldered onboard (0 slot SO-DIMM kosong).** Upgrade butuh reball 8× IC + ubah strap `PCBID0..3` |
-| **dGPU** | NVIDIA GeForce RTX 3050 Laptop (`GN20-P0-A1`) | Soldered BGA |
-| **VRAM** | **4 GB GDDR6** (4× IC di sekitar GPU) | Soldered BGA (belum dianalisis mendalam) |
-| **Ekspansi NVMe/USB** | 1× M.2 2280 NVMe PCIe 3.0 x4, 1× M.2 WLAN, USB 3.2 Gen 1 (5 Gbps) | **Tidak bisa** dipakai untuk ekspansi RAM fisik (tidak ada CXL / USB4 / adapter DDR-to-NVMe) |
+| **Model Laptop** | `ASUSTeK COMPUTER INC. Vivobook_ASUSLaptop M3401QC` | — |
+| **Mainboard** | `ASUSTeK COMPUTER INC. M3401QC` Rev `1.0` (PCB `M3500QA Rev 2.1` / `60NB0US0-MB1000`) | — |
+| **BIOS** | `M3401QC.309` (AMI, 06/02/2023) | Simpan 4 profil SPD RAM onboard |
+| **OS** | Microsoft Windows 11 Pro (`10.0.26300`, 64-bit) + WSL2 Ubuntu | — |
+| **CPU / APU** | AMD Ryzen 5 5600H (6C/12T, Zen 3 Cezanne, FP6, PCIe 3.0) | Soldered BGA; tanpa CXL & USB4 |
+| **Layar** | 14.0" OLED `2880 × 1800` (2.8K, 16:10, 90Hz, 0.2ms, 100% DCI-P3, `DISPLAY\SDC4154`) | — |
+| **System RAM** | **8 GB DDR4-3200 Dual Channel** (`2× 4 GB` Micron `4ATF51264HZ-3G2J1`, 8× IC `MT40A512M16TB-062E:J` / `D9WWP`) | **Soldered onboard (0 slot SO-DIMM).** Upgrade butuh reball 8× IC + ubah strap `PCBID0..3` |
+| **dGPU & VRAM** | NVIDIA GeForce RTX 3050 Laptop (`GN20-P0-A1`) + **4 GB GDDR6** (4× IC) | Soldered BGA (belum dianalisis mendalam) |
+| **iGPU** | AMD Radeon Graphics (512 MB shared system RAM) | — |
+| **Storage** | `SanDisk SD7SN6S-512G-1006` (512 GB) di 1× M.2 2280 NVMe PCIe 3.0 x4 | Hanya muat SSD *single-sided* |
+| **Wi-Fi / BT** | `Intel(R) Wi-Fi 6 AX200 160MHz` (M.2 Key-E `WLAN`) | — |
+| **Port I/O** | 1× USB 3.2 Gen 1 Type-C (5Gbps), 1× USB 3.2 Gen 1 Type-A, 2× USB 2.0 Type-A, 1× HDMI 1.4, MicroSD, Audio Jack | **Tidak bisa** untuk ekspansi RAM fisik |
 
 ---
 
@@ -47,9 +57,11 @@ Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard,
 │   ├── 01-hardware-and-interfaces.md          # Audit hardware, interface I/O & analisis adapter NVMe/CXL
 │   ├── 02-ram-onboard-and-pcbid.md            # Detail IC RAM, profil SPD BIOS & konfigurasi strap PCBID0..3
 │   ├── 03-vram-gddr6-notes.md                 # Catatan awal VRAM GDDR6 RTX 3050 (rencana riset lanjut)
-│   └── 04-tools-and-methodology.md            # Panduan tools riset di WSL (OpenBoardView, BIOS, PDF)
+│   ├── 04-tools-and-methodology.md            # Panduan tools riset di WSL (OpenBoardView, BIOS, PDF)
+│   └── 05-ic-sourcing-and-bga-rework.md       # Harga IC di Shopee/Tokopedia/AliExpress & parameter blower BGA
 ├── assets/
 │   └── images/
+│       ├── m3401qc-laptop.png                 # Foto resmi ASUS Vivobook Pro 14 OLED (M3401)
 │       ├── m3401qc-motherboard-clean.jpg      # Foto bersih mainboard M3401QC/M3500QC
 │       ├── m3401qc-components-overview.png    # Anotasi keseluruhan komponen mainboard
 │       └── m3401qc-ram-detail-annotated.png   # Anotasi zoom area RAM-IC1..4, CPU, GPU, VRAM-1..4
@@ -72,3 +84,4 @@ Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard,
 2. [02 — Analisis RAM Onboard, Profil SPD BIOS & Konfigurasi Resistor `PCBID0–PCBID3`](docs/02-ram-onboard-and-pcbid.md)
 3. [03 — Catatan Awal VRAM GDDR6 (NVIDIA RTX 3050)](docs/03-vram-gddr6-notes.md)
 4. [04 — Metodologi & Tools Riset di WSL2](docs/04-tools-and-methodology.md)
+5. [05 — Panduan Sourcing IC, Harga Marketplace & Parameter BGA Rework](docs/05-ic-sourcing-and-bga-rework.md)
