@@ -39,6 +39,14 @@ Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard,
 ### 2. Detail Area CPU, System RAM, GPU & VRAM
 ![Detail RAM dan VRAM M3401QC](assets/images/m3401qc-ram-detail-annotated.png)
 
+### 3. Scan HD 1200 DPI `M3500QA Rev 2.1` (Kedua Sisi PCB — 8× `K4AAG165WA-BCWE` 16 GB)
+* **Side A (Sisi Bawah / Bottom Cover — `RAM-IC1..4` + `PJP8604`):**
+  ![Side A 1200 DPI RAM Zoom](assets/images/m3500qa-r2.1-side-a-ram-zoom.png)
+* **Side B (Sisi Keyboard — `RAM-IC5..8`):**
+  ![Side B 1200 DPI RAM Zoom](assets/images/m3500qa-r2.1-side-b-ram-zoom.png)
+* **Side B Overview (`M3500QA MAIN BOARD R2.1`):**
+  ![Side B Overview](assets/images/m3500qa-r2.1-side-b-overview.png)
+
 * **Merah (`RAM-IC1` s/d `RAM-IC4`):** 4× IC System RAM DDR4 FBGA-96 di sisi atas PCB (+ **4× IC di sisi balik PCB** tepat di belakang area CPU = total **8× IC**).
 * **Kuning (`CPU`):** AMD Ryzen 5 5600H (FP6).
 * **Hijau (`GPU`):** NVIDIA GeForce RTX 3050 Laptop (`GN20-P0-A1`).
@@ -60,11 +68,17 @@ Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard,
 │   ├── 04-tools-and-methodology.md            # Panduan tools riset di WSL (OpenBoardView, BIOS, PDF)
 │   └── 05-ic-sourcing-and-bga-rework.md       # Harga IC di Shopee/Tokopedia/AliExpress & parameter blower BGA
 ├── assets/
-│   └── images/
-│       ├── m3401qc-laptop.png                 # Foto resmi ASUS Vivobook Pro 14 OLED (M3401)
-│       ├── m3401qc-motherboard-clean.jpg      # Foto bersih mainboard M3401QC/M3500QC
-│       ├── m3401qc-components-overview.png    # Anotasi keseluruhan komponen mainboard
-│       └── m3401qc-ram-detail-annotated.png   # Anotasi zoom area RAM-IC1..4, CPU, GPU, VRAM-1..4
+│   ├── images/
+│   │   ├── m3401qc-laptop.png                 # Foto resmi ASUS Vivobook Pro 14 OLED (M3401)
+│   │   ├── m3401qc-motherboard-clean.jpg      # Foto bersih mainboard M3401QC/M3500QC
+│   │   ├── m3401qc-components-overview.png    # Anotasi keseluruhan komponen mainboard
+│   │   ├── m3401qc-ram-detail-annotated.png   # Anotasi zoom area RAM-IC1..4, CPU, GPU, VRAM-1..4
+│   │   ├── m3500qa-r2.1-side-a-ram-zoom.png   # Zoom 1200 DPI 1:1 Side A (RAM-IC1..4 + PJP8604)
+│   │   ├── m3500qa-r2.1-side-b-ram-zoom.png   # Zoom 1200 DPI 1:1 Side B (RAM-IC5..8)
+│   │   └── m3500qa-r2.1-side-b-overview.png   # Overview Side B (Back of CPU + PCB ID R2.1)
+│   └── scans/
+│       ├── m3500qa-r2.1-side-a-top.jpg        # Scan 1200 DPI Side A (14028x6432)
+│       └── m3500qa-r2.1-side-b-bottom.jpg     # Scan 1200 DPI Side B (14016x6418)
 ├── boardview/
 │   └── M3500QA_M3500QC_M7500QE_60NB0US0_MB1000.fz   # BoardView resmi (.fz terenkripsi, butuh FZKey)
 ├── schematics/
@@ -72,7 +86,8 @@ Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard,
 │       └── ASUS_M3400QA_R2.0_Schematic.pdf    # Skematik PDF board saudara M3400QA R2.0 (referensi arsitektur)
 └── firmware/
     └── bios/
-        ├── M3401QC_303.BIN                    # Dump BIOS SPI 16 MB M3401QC v303
+        ├── M3401QC_303.BIN                    # Dump BIOS SPI 16 MB (internal M3401QC.304, referensi SPD)
+        ├── M3401_AMD_Ryzen_5000_16MB.bin      # Dump BIOS SPI 16 MB (internal M3401QC.305, referensi SPD)
         └── M3401QCAS_EC_ITE.bin               # Dump firmware EC ITE 128 KB
 ```
 

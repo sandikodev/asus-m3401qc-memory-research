@@ -8,9 +8,11 @@ Pada mainboard `ASUS M3401QC` (`M3500QA Rev 2.1`), kedua channel memori (`Channe
   * **4× IC di sisi balik PCB** (`RAM-IC5..IC8` — berada di belakang area CPU).
 * **Tidak ada pad BGA kosong.** Untuk upgrade kapasitas (mis. 8 GB → 16 GB), **ke-8 IC lama wajib di-desolder seluruhnya** dan diganti 8× IC baru berdensitas 16 Gb (2 GB per chip), bukan sekadar menambah IC.
 
-Lihat penandaan posisi fisik pada:
+Lihat penandaan posisi fisik dan orientasi **titik Pin-1 (sudut kanan bawah setiap IC)** pada:
 * [../assets/images/m3401qc-components-overview.png](../assets/images/m3401qc-components-overview.png)
 * [../assets/images/m3401qc-ram-detail-annotated.png](../assets/images/m3401qc-ram-detail-annotated.png)
+* [../assets/images/m3500qa-r2.1-side-a-ram-zoom.png](../assets/images/m3500qa-r2.1-side-a-ram-zoom.png) *(1200 DPI Side A: `RAM-IC1..4`, `SEC K4AAG165WA-BCWE`, `PJP8604`)*
+* [../assets/images/m3500qa-r2.1-side-b-ram-zoom.png](../assets/images/m3500qa-r2.1-side-b-ram-zoom.png) *(1200 DPI Side B: `RAM-IC5..8`, `SEC K4AAG165WA-BCWE`)*
 
 ---
 
