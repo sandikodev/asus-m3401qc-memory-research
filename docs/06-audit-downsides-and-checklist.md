@@ -71,3 +71,26 @@ Meskipun `Win32_PhysicalMemoryArray` melaporkan `MaxCapacity: 33554432` (32 GB �
 - [ ] Backup dump BIOS SPI asli (`M3401QC.309`) dari chip motherboard unit target menggunakan programmer eksternal (CH341A/RT809F).
 - [ ] Siapkan 8× IC **16Gb ×16 DDR4-3200 FBGA-96** yang terverifikasi (mis. dari 2× keping donor `M471A1G44AB0-CWE` / `K4AAG165WA-BCWE`) dan reball dengan bola `0.45 mm` `Sn63/Pb37`.
 - [ ] Lakukan *baking* PCB bila perlu, proteksi area CPU/konektor dengan Kapton tape, gunakan *preheater* (`120–150°C`) + blower 1000W sesuai profil suhu pada [05-ic-sourcing-and-bga-rework.md](05-ic-sourcing-and-bga-rework.md), dan perhatikan orientasi titik **Pin-1 (sudut kanan bawah)** pada semua 8× IC.
+
+---
+
+## 6. Batasan & Catatan Akurasi (Hal yang Belum Terverifikasi 100%)
+
+Agar tidak ada asumsi keliru saat membaca repositori ini, berikut poin-poin yang masih bersifat *referensi/inferensi* dan wajib diverifikasi langsung sebelum eksekusi:
+
+1. **Penamaan silkscreen `TOP` vs `BOT` pada PCB ASUS:**
+   * Pada scan 1200 DPI `M3500QA R2.1`, sisi yang menghadap tutup bawah laptop (CPU, `RAM-IC1..4`, SSD, WLAN) bertuliskan silkscreen **`BOT`**, sedangkan sisi yang menghadap keyboard (`RAM-IC5..8` dan tulisan `M3500QA MAIN BOARD R2.1`) bertuliskan **`TOP`**. Jangan sampai tertukar saat membaca layer `Top`/`Bottom` di BoardView `.fz`.
+2. **Kode part board (`60NB0US0-MB1000` vs `60NB0VF0-MB1002`) & UMA vs dGPU:**
+   * BoardView `.fz` di repo memakai kode `60NB0US0-MB1000` (`M3500QA/QC` 15"), sedangkan unit 14" `M3401QC` tercatat memakai kode `60NB0VF0-MB1002` (meski sama-sama memakai PCB `M3500QA R2.1`).
+   * Tabel strap `PCBID3..0` dari `vlab.su` berasal dari kasus `M3401QA` (UMA). Belum terkonfirmasi 100% apakah varian `M3401QC` (dGPU RTX 3050) memakai bit `PCBID3..0` yang identik.
+3. **Kombinasi `PCBID` untuk `Micron 16 GB` (`4ATF1G64HZ-3G2E1`) belum diketahui:**
+   * Profil SPD-nya ada di BIOS, tetapi kombinasi bit `PCBID3..0` yang terdokumentasi di `vlab.su` baru `Hynix 8 GB (0 1 0 0)`, `Samsung 16 GB (1 0 0 0)`, dan `Micron 8 GB (1 1 0 0)`.
+4. **Marking fisik IC Micron 8 GB unit target masih inferensi:**
+   * Dari SMBIOS terbaca `4ATF51264HZ-3G2J1`; pada `vlab.su` tercatat `MT40A512M16TB-062E:J` (`D9WWP`), sedangkan di BIOS `M3401QC.305` juga muncul string `MT40A512M16TB-062E:R`. Pastikan kode marking langsung di atas chip unit Anda.
+5. **Parameter BGA & harga marketplace bersifat referensi umum:**
+   * Angka suhu/angin di [05-ic-sourcing-and-bga-rework.md](05-ic-sourcing-and-bga-rework.md) adalah rentang praktik teknisi pada `Quick 861DW` / `Atten ST-862D` (bukan kalibrasi tetap — tetap sesuaikan dengan jarak/ukuran nozzle dan preheater).
+   * Harga IC eceran sebagian merujuk benchmark Shopee regional SEA/AliExpress (yang tidak mengirim langsung ke Indonesia) dan dapat berubah sewaktu-waktu.
+6. **Data baterai & VRAM GDDR6 belum diaudit penuh:**
+   * `Win32_Battery` tidak mengembalikan `DesignCapacity`/`FullChargeCapacity` dari WMI (angka `63WHrs` / `120W` berasal dari spesifikasi resmi ASUS).
+   * Pada RTX 3050 VRAM (`VRAM-1..4`), vendor/part number fisik GDDR6, modul VBIOS di dalam `M3401QC.309`, dan kelayakan upgrade 4 GB → 8 GB belum diinvestigasi.
+
