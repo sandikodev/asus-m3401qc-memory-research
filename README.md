@@ -69,7 +69,7 @@ Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard,
 ├── docs/
 │   ├── 01-hardware-and-interfaces.md          # Audit hardware, interface I/O & analisis adapter NVMe/CXL
 │   ├── 02-ram-onboard-and-pcbid.md            # Detail IC RAM, profil SPD BIOS & konfigurasi strap PCBID0..3
-│   ├── 03-vram-gddr6-notes.md                 # Catatan awal VRAM GDDR6 RTX 3050 (rencana riset lanjut)
+│   ├── 03-vram-gddr6-notes.md                 # Deep audit & riset upgrade VRAM GDDR6 RTX 3050 (4GB -> 8GB)
 │   ├── 04-tools-and-methodology.md            # Panduan tools riset di WSL (OpenBoardView, BIOS, PDF)
 │   ├── 05-ic-sourcing-and-bga-rework.md       # Harga IC di Shopee/Tokopedia/AliExpress & parameter blower BGA
 │   └── 06-audit-downsides-and-checklist.md    # Deep audit, batasan 32GB, risiko hardware/BIOS & checklist modder
@@ -80,6 +80,7 @@ Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard,
 │   │   ├── m3401qc-components-overview.png    # Anotasi keseluruhan komponen mainboard
 │   │   ├── m3401qc-ram-detail-annotated.png   # Anotasi zoom area RAM-IC1..4, CPU, GPU, VRAM-1..4
 │   │   ├── m3500qa-r2.1-side-a-ram-zoom.png   # Zoom 1200 DPI 1:1 Side A (RAM-IC1..4 + PJP8604)
+│   │   ├── m3500qa-r2.1-side-a-vram-zoom.png  # Anotasi zoom 1200 DPI Side A (GPU + VRAM-1..4 / U6401..U6403)
 │   │   ├── m3500qa-r2.1-side-b-ram-zoom.png   # Zoom 1200 DPI 1:1 Side B (RAM-IC5..8)
 │   │   └── m3500qa-r2.1-side-b-overview.png   # Overview Side B (Back of CPU + PCB ID R2.1)
 │   └── scans/
@@ -103,7 +104,7 @@ Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard,
 
 1. [01 — Audit Hardware, Antarmuka & Kelayakan Adapter NVMe-to-RAM](docs/01-hardware-and-interfaces.md)
 2. [02 — Analisis RAM Onboard, Profil SPD BIOS & Konfigurasi Resistor `PCBID0–PCBID3`](docs/02-ram-onboard-and-pcbid.md)
-3. [03 — Catatan Awal VRAM GDDR6 (NVIDIA RTX 3050)](docs/03-vram-gddr6-notes.md)
+3. [03 — Deep Audit & Riset Upgrade VRAM GDDR6 (NVIDIA RTX 3050)](docs/03-vram-gddr6-notes.md)
 4. [04 — Metodologi & Tools Riset di WSL2](docs/04-tools-and-methodology.md)
 5. [05 — Panduan Sourcing IC, Harga Marketplace & Parameter BGA Rework](docs/05-ic-sourcing-and-bga-rework.md)
 6. [06 — Deep Audit, Downside Modding & Checklist Sebelum Eksekusi](docs/06-audit-downsides-and-checklist.md)
