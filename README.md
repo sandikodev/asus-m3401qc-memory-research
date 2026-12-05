@@ -7,8 +7,13 @@
 Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard, analisis firmware BIOS (`M3401QC_303.BIN`), konfigurasi resistor strap `PCBID0–PCBID3`, serta panduan *sourcing* IC & parameter *BGA rework* untuk **ASUS Vivobook Pro 14 OLED (`M3401QC`)**.
 
 > **Status Riset Saat Ini:**  
-> - **Fokus Aktif:** **System RAM (DDR4 Memory Down)** — selesai diaudit dari sistem langsung, dump BIOS resmi, dokumentasi servis, skematik referensi `M3400QA R2.0`, *sourcing* marketplace Indonesia, dan parameter rework BGA.  
+> - **Fokus Aktif:** **System RAM (DDR4 Memory Down)** — selesai diaudit dari sistem langsung, dump BIOS resmi, dokumentasi servis, skematik referensi `M3400QA R2.0`, scan HD 1200 DPI `M3500QA R2.1`, *sourcing* marketplace Indonesia, parameter rework BGA, serta **deep audit & downside modder** ([lihat dokumen 06](docs/06-audit-downsides-and-checklist.md)).  
 > - **Tahap Berikutnya:** **VRAM (GDDR6 RTX 3050)** — pemetaan awal posisi IC sudah selesai (`VRAM-1..4`); analisis mendalam VBIOS/strap VRAM menunggu pembukaan `.fz` BoardView.
+>
+> **Peringatan Penting untuk Modder:**
+> - **Maksimal realistis = 16 GB** (32 GB tidak didukung oleh tabel SPD BIOS `M3401QC` maupun konfigurasi `8× FBGA-96 x16` standar).
+> - **Jangan langsung flash dump BIOS di repo** (`M3401QC.304`/`305`) ke laptop Anda — unit produksi sudah di `M3401QC.309`, dan wajib backup BIOS asli unit sendiri.
+> - **Blocker sebelum menyolder:** Nomor fisik resistor `Rxxxx` untuk `PCBID0..3` di `M3500QA R2.1` belum terbuka karena file `.fz` masih terenkripsi (`R0914–R0922` di PDF adalah referensi `M3400QA R2.0`). Baca [06 — Deep Audit & Downsides](docs/06-audit-downsides-and-checklist.md) sebelum eksekusi.
 
 ---
 
@@ -66,7 +71,8 @@ Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard,
 │   ├── 02-ram-onboard-and-pcbid.md            # Detail IC RAM, profil SPD BIOS & konfigurasi strap PCBID0..3
 │   ├── 03-vram-gddr6-notes.md                 # Catatan awal VRAM GDDR6 RTX 3050 (rencana riset lanjut)
 │   ├── 04-tools-and-methodology.md            # Panduan tools riset di WSL (OpenBoardView, BIOS, PDF)
-│   └── 05-ic-sourcing-and-bga-rework.md       # Harga IC di Shopee/Tokopedia/AliExpress & parameter blower BGA
+│   ├── 05-ic-sourcing-and-bga-rework.md       # Harga IC di Shopee/Tokopedia/AliExpress & parameter blower BGA
+│   └── 06-audit-downsides-and-checklist.md    # Deep audit, batasan 32GB, risiko hardware/BIOS & checklist modder
 ├── assets/
 │   ├── images/
 │   │   ├── m3401qc-laptop.png                 # Foto resmi ASUS Vivobook Pro 14 OLED (M3401)
@@ -100,3 +106,4 @@ Dokumentasi riset teknis, audit antarmuka hardware, pemetaan komponen mainboard,
 3. [03 — Catatan Awal VRAM GDDR6 (NVIDIA RTX 3050)](docs/03-vram-gddr6-notes.md)
 4. [04 — Metodologi & Tools Riset di WSL2](docs/04-tools-and-methodology.md)
 5. [05 — Panduan Sourcing IC, Harga Marketplace & Parameter BGA Rework](docs/05-ic-sourcing-and-bga-rework.md)
+6. [06 — Deep Audit, Downside Modding & Checklist Sebelum Eksekusi](docs/06-audit-downsides-and-checklist.md)
